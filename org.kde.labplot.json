@@ -37,8 +37,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://ftpmirror.gnu.org/gnu/gsl/gsl-2.8.tar.gz",
-                    "sha256": "6a99eeed15632c6354895b1dd542ed5a855c0f15d9ad1326c6fe2b2c9e423190",
+                    "url": "https://ftpmirror.gnu.org/gnu/gsl/gsl-2.9.tar.gz",
+                    "sha256": "9af74cd9f2dde82f36eb9bab12b6c56e408f2f635f56e0b117cb29ba6dd1b31e",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 1267,
@@ -201,8 +201,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.kde.org/stable/release-service/26.08.3/src/cantor-26.08.3.tar.xz",
-                    "sha256": "94fedf523327bbfc9cf58d128cfd0503201f449c43f7945abd6e58305c6800d9",
+                    "url": "https://download.kde.org/stable/release-service/26.12.0/src/cantor-26.12.0.tar.xz",
+                    "sha256": "e35d573ee74a3d9a80cb22603cf85a277287659f56ce2d274d56b3dc6df909f7",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 236341,
@@ -218,8 +218,8 @@
                     "sources": [
                         {
                             "type": "archive",
-                            "url": "https://download.kde.org/stable/release-service/26.08.3/src/analitza-26.08.3.tar.xz",
-                            "sha256": "be6db3edb57da004f0264635f4ac4652c74a05ad2f27bee2bf28fdca7a92240f",
+                            "url": "https://download.kde.org/stable/release-service/26.12.0/src/analitza-26.12.0.tar.xz",
+                            "sha256": "055fdf0de10a799178c1d9eea810b6dd28331a67e955e63d5e28212e3f218f4f",
                             "x-checker-data": {
                                 "type": "anitya",
                                 "project-id": 8763,
@@ -271,8 +271,8 @@
                     "sources": [
                         {
                             "type": "archive",
-                            "url": "https://poppler.freedesktop.org/poppler-26.11.0.tar.xz",
-                            "sha256": "41c32680160addf5a8dd7a830e4869c01e9f6bee1abb91e44fabd1ba9d7828fb",
+                            "url": "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz",
+                            "sha256": "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024",
                             "x-checker-data": {
                                 "type": "anitya",
                                 "project-id": 3686,
@@ -370,8 +370,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://gitlab.com/ixion/ixion/-/archive/0.20.0/ixion-0.20.0.tar.bz2",
-                    "sha256": "39e54cd486fed458c2a6e83a5e658d4c2e818862355b33645bb1342449428463",
+                    "url": "https://gitlab.com/ixion/ixion/-/archive/0.21.0/ixion-0.21.0.tar.bz2",
+                    "sha256": "2e1c23ed5e2d03ea168caef6961c37b46779077505b1dda458b5c54f57f9b1bd",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 6208,
@@ -389,8 +389,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://gitlab.com/orcus/orcus/-/archive/0.21.0/orcus-0.21.0.tar.bz2",
-                    "sha256": "3555660197d6d38d720643f430804bb0f95a484c1fe6c28c00808ae67f978d15",
+                    "url": "https://gitlab.com/orcus/orcus/-/archive/0.22.0/orcus-0.22.0.tar.bz2",
+                    "sha256": "8e62b4d2c1555c1e6f9448ef8d879661e0ef87f1c364db1f805f81d535aadf3b",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 1696,
@@ -447,8 +447,8 @@
             "sources": [
                 {
                     "type": "archive",
-                    "url": "https://download.kde.org/stable/labplot/labplot-2.12.1.tar.xz",
-                    "sha256": "e28155bfddf40e5b6f7c4791313556d1e48138044f216f210d515b9f6d6c106a",
+                    "url": "https://download.kde.org/stable/labplot/labplot-3.0.0.tar.xz",
+                    "sha256": "db64f8844607ab3fc938735c1b2f40e200e4565111532d4b8a1088f26c2c07e8",
                     "x-checker-data": {
                         "type": "anitya",
                         "project-id": 1532,
