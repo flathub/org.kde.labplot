@@ -2,11 +2,14 @@
     "app-id": "org.kde.labplot",
     "runtime": "org.kde.Platform",
     "runtime-version": "6.11",
-    "base": "io.qt.qtwebengine.BaseApp",
+    "base": "io.qt.PySide.BaseApp",
     "base-version": "6.11",
     "sdk": "org.kde.Sdk",
     "command": "labplot",
     "rename-icon": "labplot",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.llvm21"
+    ],
     "finish-args": [
         "--device=dri",
         "--filesystem=home",
@@ -32,6 +35,14 @@
         "/app/cleanup-BaseApp.sh"
     ],
     "modules": [
+        {
+            "name": "clang-headers",
+            "buildsystem": "simple",
+            "build-commands": [
+                "mkdir -p ${FLATPAK_DEST}/lib/clang/21/include",
+                "cp -r /usr/lib/sdk/llvm21/lib/clang/21/include ${FLATPAK_DEST}/lib/clang/21/"
+            ]
+        },
         {
             "name": "gsl",
             "sources": [
@@ -195,6 +206,135 @@
                 }
             ]
         },
+	{
+	    "name": "boost",
+	    "buildsystem": "simple",
+	    "build-commands": [
+		"./bootstrap.sh --prefix=/app --with-libraries=system,iostreams,program_options,filesystem,date_time",
+		"./b2 -j $FLATPAK_BUILDER_N_JOBS install"
+	    ],
+	    "sources": [
+		{
+		    "type": "archive",
+		    "url": "https://archives.boost.io/release/1.88.0/source/boost_1_88_0.tar.bz2",
+		    "sha256": "46d9d2c06637b219270877c9e16155cbd015b6dc84349af064c088e9b5b12f7b"
+		}
+	    ]
+	},
+	{
+		"name": "arrow",
+            "config-opts": [
+		"-DARROW_PARQUET=ON",
+                "-DARROW_MIMALLOC=OFF"
+            ],
+            "buildsystem": "cmake-ninja",
+            "subdir": "cpp",
+            "builddir": true,
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://archive.apache.org/dist/arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz",
+		    "sha256": "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987",
+		    "x-checker-data": {
+			    "type": "github",
+			    "repo": "apache/arrow",
+			    "tag-pattern": "^apache-arrow-([0-9.]+)$",
+			    "source-archive": "tarball"
+		    }
+		}
+	    ],
+	    "modules": [
+                {
+                    "name": "thrift",
+                    "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+                        "-DBUILD_TESTING=OFF",
+                        "-DBUILD_COMPILER=OFF",
+                        "-DBUILD_CPP=ON",
+                        "-DBUILD_C_GLIB=OFF",
+                        "-DBUILD_NODEJS=OFF",
+                        "-DBUILD_PYTHON=OFF",
+                        "-DBUILD_KOTLIN=OFF",
+                        "-DBUILD_JAVA=OFF",
+                        "-DBUILD_JAVASCRIPT=OFF"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://archive.apache.org/dist/thrift/0.25.0/thrift-0.25.0.tar.gz",
+			    "sha256": "66da4707214c54c94bac082103dc67adaf9e08925662700f269170a7b534b214",
+			    "x-checker-data": {
+				    "type": "github",
+				    "repo": "apache/thrift",
+				    "tag-pattern": "^v([0-9.]+)$",
+				    "source-archive": "tarball"
+			    }
+			}
+		    ]
+		},
+                {
+                    "name": "xsimd",
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/xtensor-stack/xsimd/archive/14.3.0.tar.gz",
+			    "sha256": "b3d50e7a73fbf4642ceef30131c93414901d69eee41c2a5302db650b03e2c792",
+			    "x-checker-data": {
+				    "type": "git",
+				    "url": "https://github.com/xtensor-stack/xsimd.git",
+				    "tag-pattern": "^([0-9.]+)$"
+			    }
+			}
+		    ]
+		},
+		{
+		    "name": "simdjson",
+		    "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/simdjson/simdjson/archive/v5.3.0.tar.gz",
+                            "sha256": "5e59df8bd3fa760937e6a2ca68193399c85b52b5042716700b149a734737dced",
+			    "x-checker-data": {
+				    "type": "github",
+				    "repo": "simdjson/simdjson",
+				    "tag-pattern": "^v([0-9.]+)$",
+				    "source-archive": "tarball"
+			    }
+                        }
+                    ]
+                },
+                {
+                    "name": "uriparser",
+                    "config-opts": [
+                        "-DURIPARSER_BUILD_DOCS=OFF"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/uriparser/uriparser/archive/uriparser-1.0.3.tar.gz",
+                            "sha256": "cceea60fa86109cdde5c06ef878f38c18394cd189abf4a4dbaf1d59cfaf8a03d",
+			    "x-checker-data": {
+				    "type": "anitya",
+				    "project-id": 10160,
+				    "stable-only": true,
+				    "url-template": "https://github.com/uriparser/uriparser/releases/download/uriparser-$version/uriparser-$version.tar.xz"
+			    }
+			}
+		    ]
+		}
+	    ]
+        },
         {
             "name": "cantor",
             "buildsystem": "cmake-ninja",
@@ -279,23 +419,6 @@
                                 "stable-only": true,
                                 "url-template": "https://poppler.freedesktop.org/poppler-$version.tar.xz"
                             }
-                        }
-                    ],
-                    "modules": [
-                        {
-                            "name": "boost",
-                            "buildsystem": "simple",
-                            "build-commands": [
-                                "./bootstrap.sh --prefix=/app --with-libraries=system,iostreams,program_options,filesystem,date_time",
-                                "./b2 -j $FLATPAK_BUILDER_N_JOBS install"
-                            ],
-                            "sources": [
-                                {
-                                    "type": "archive",
-                                    "url": "https://archives.boost.io/release/1.88.0/source/boost_1_88_0.tar.bz2",
-                                    "sha256": "46d9d2c06637b219270877c9e16155cbd015b6dc84349af064c088e9b5b12f7b"
-                                }
-                            ]
                         }
                     ]
                 }
@@ -412,6 +535,11 @@
                 "-DLOCAL_VECTOR_BLF=ON",
                 "-DLOCAL_DBC_PARSER=ON"
             ],
+            "build-options": {
+                "env": {
+                    "CLANG_INSTALL_DIR": "/app"
+                }
+            },
             "sources": [
                 {
                     "type": "archive",
