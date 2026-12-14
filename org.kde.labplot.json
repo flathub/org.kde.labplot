@@ -7,6 +7,9 @@
     "sdk": "org.kde.Sdk",
     "command": "labplot",
     "rename-icon": "labplot",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.llvm21"
+    ],
     "finish-args": [
         "--device=dri",
         "--filesystem=home",
