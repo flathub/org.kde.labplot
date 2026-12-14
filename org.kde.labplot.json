@@ -535,6 +535,11 @@
                 "-DLOCAL_VECTOR_BLF=ON",
                 "-DLOCAL_DBC_PARSER=ON"
             ],
+            "build-options": {
+                "env": {
+                    "CLANG_INSTALL_DIR": "/app"
+                }
+            },
             "sources": [
                 {
                     "type": "archive",
