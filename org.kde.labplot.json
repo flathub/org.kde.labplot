@@ -2,7 +2,7 @@
     "app-id": "org.kde.labplot",
     "runtime": "org.kde.Platform",
     "runtime-version": "6.11",
-    "base": "io.qt.qtwebengine.BaseApp",
+    "base": "io.qt.PySide.BaseApp",
     "base-version": "6.11",
     "sdk": "org.kde.Sdk",
     "command": "labplot",
@@ -194,6 +194,115 @@
                     "sha256": "0ed8cc27ac5d46dc6a8beedd5e5673ac8b466a6474bdb7d35f37c815f670385f"
                 }
             ]
+        },
+        {
+            "name": "arrow",
+            "config-opts": [
+		"-DARROW_PARQUET=ON",
+                "-DARROW_MIMALLOC=OFF"
+            ],
+            "buildsystem": "cmake-ninja",
+            "subdir": "cpp",
+            "builddir": true,
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://archive.apache.org/dist/arrow/arrow-26.0.1/apache-arrow-26.0.1.tar.gz",
+		    "sha256": "1dd1b6701d9de58a4ed82b107539682f46ef6b9e22747e18e03204125c05a987",
+		    "x-checker-data": {
+			    "type": "github",
+			    "repo": "apache/arrow",
+			    "tag-pattern": "^apache-arrow-([0-9.]+)$",
+			    "source-archive": "tarball"
+		    }
+		}
+	    ],
+	    "modules": [
+                {
+                    "name": "thrift",
+                    "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON",
+                        "-DBUILD_TESTING=OFF",
+                        "-DBUILD_COMPILER=OFF",
+                        "-DBUILD_CPP=ON",
+                        "-DBUILD_C_GLIB=OFF",
+                        "-DBUILD_NODEJS=OFF",
+                        "-DBUILD_PYTHON=OFF",
+                        "-DBUILD_KOTLIN=OFF",
+                        "-DBUILD_JAVA=OFF",
+                        "-DBUILD_JAVASCRIPT=OFF"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://archive.apache.org/dist/thrift/0.25.0/thrift-0.25.0.tar.gz",
+			    "sha256": "66da4707214c54c94bac082103dc67adaf9e08925662700f269170a7b534b214",
+			    "x-checker-data": {
+				    "type": "github",
+				    "repo": "apache/thrift",
+				    "tag-pattern": "^v([0-9.]+)$",
+				    "source-archive": "tarball"
+			    }
+			}
+		    ]
+		},
+                {
+                    "name": "xsimd",
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/xtensor-stack/xsimd/archive/14.3.0.tar.gz",
+			    "sha256": "b3d50e7a73fbf4642ceef30131c93414901d69eee41c2a5302db650b03e2c792",
+			    "x-checker-data": {
+				    "type": "github",
+				    "repo": "simdjson/simdjson",
+				    "tag-pattern": "^v([0-9.]+)$",
+				    "source-archive": "tarball"
+			    }
+			}
+		    ]
+		},
+                {
+                    "name": "simdjson",
+		    "config-opts": [
+                        "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/simdjson/simdjson/archive/v5.3.0.tar.gz",
+                            "sha256": "5e59df8bd3fa760937e6a2ca68193399c85b52b5042716700b149a734737dced"
+                        }
+                    ]
+                },
+                {
+                    "name": "uriparser",
+                    "config-opts": [
+                        "-DURIPARSER_BUILD_DOCS=OFF"
+                    ],
+                    "buildsystem": "cmake-ninja",
+                    "builddir": true,
+                    "sources": [
+                        {
+                            "type": "archive",
+                            "url": "https://github.com/uriparser/uriparser/archive/uriparser-1.0.3.tar.xz",
+                            "sha256": "a327e438e238d6c9093f1845acc44dec20d4264639a3de1f3caf0927bd852e3b",
+			    "x-checker-data": {
+				    "type": "anitya",
+				    "project-id": 10160,
+				    "stable-only": true,
+				    "url-template": "https://github.com/uriparser/uriparser/releases/download/uriparser-$version/uriparser-$version.tar.xz"
+			    }
+			}
+		    ]
+		}
+	    ]
         },
         {
             "name": "cantor",
