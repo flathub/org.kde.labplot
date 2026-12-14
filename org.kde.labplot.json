@@ -258,16 +258,15 @@
                             "url": "https://github.com/xtensor-stack/xsimd/archive/14.3.0.tar.gz",
 			    "sha256": "b3d50e7a73fbf4642ceef30131c93414901d69eee41c2a5302db650b03e2c792",
 			    "x-checker-data": {
-				    "type": "github",
-				    "repo": "simdjson/simdjson",
-				    "tag-pattern": "^v([0-9.]+)$",
-				    "source-archive": "tarball"
+				    "type": "git",
+				    "url": "https://github.com/xtensor-stack/xsimd.git",
+				    "tag-pattern": "^([0-9.]+)$"
 			    }
 			}
 		    ]
 		},
-                {
-                    "name": "simdjson",
+		{
+		    "name": "simdjson",
 		    "config-opts": [
                         "-DCMAKE_POSITION_INDEPENDENT_CODE=ON"
                     ],
@@ -277,7 +276,13 @@
                         {
                             "type": "archive",
                             "url": "https://github.com/simdjson/simdjson/archive/v5.3.0.tar.gz",
-                            "sha256": "5e59df8bd3fa760937e6a2ca68193399c85b52b5042716700b149a734737dced"
+                            "sha256": "5e59df8bd3fa760937e6a2ca68193399c85b52b5042716700b149a734737dced",
+			    "x-checker-data": {
+				    "type": "github",
+				    "repo": "simdjson/simdjson",
+				    "tag-pattern": "^v([0-9.]+)$",
+				    "source-archive": "tarball"
+			    }
                         }
                     ]
                 },
@@ -293,6 +298,9 @@
                             "type": "archive",
                             "url": "https://github.com/uriparser/uriparser/archive/uriparser-1.0.3.tar.gz",
                             "sha256": "cceea60fa86109cdde5c06ef878f38c18394cd189abf4a4dbaf1d59cfaf8a03d",
+			    "x-checker-data": {
+				    "type": "anitya",
+				    "project-id": 10160,
 				    "stable-only": true,
 				    "url-template": "https://github.com/uriparser/uriparser/releases/download/uriparser-$version/uriparser-$version.tar.xz"
 			    }
